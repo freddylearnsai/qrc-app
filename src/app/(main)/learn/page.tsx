@@ -11,11 +11,9 @@ import { SUBJECTS } from "@/constants";
 // Mock progress data — replace with Firestore
 const MOCK_PROGRESS: Record<string, { completed: number; total: number; currentModule: string }> = {
   general: { completed: 12, total: 20, currentModule: "Stoichiometry" },
-  organic: { completed: 8, total: 20, currentModule: "Alkene Reactions" },
-  inorganic: { completed: 5, total: 18, currentModule: "Coordination Compounds" },
-  analytical: { completed: 10, total: 16, currentModule: "Spectrophotometry" },
-  physical: { completed: 3, total: 22, currentModule: "Thermodynamics" },
-  biochem: { completed: 7, total: 15, currentModule: "Enzyme Kinetics" },
+  analytical: { completed: 8, total: 20, currentModule: "Titration Analysis" },
+  organic: { completed: 15, total: 20, currentModule: "Functional Groups" },
+  inorganic: { completed: 10, total: 16, currentModule: "Coordination Compounds" },
 };
 
 export default function LearnPage() {
@@ -49,7 +47,7 @@ export default function LearnPage() {
 
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between mb-1">
-                      <h3 className="text-sm font-bold text-navy truncate">
+                      <h3 className="text-sm font-bold text-black truncate">
                         {subject.name}
                       </h3>
                       <Badge variant="subtle" className="shrink-0 ml-2">

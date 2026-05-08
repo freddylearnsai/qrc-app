@@ -15,7 +15,7 @@ function Header({ title }: HeaderProps) {
       id="page-header"
       className="flex items-center justify-between px-md py-md sticky top-0 z-40 bg-surface/80 backdrop-blur-md"
     >
-      <h1 className="text-h2 text-navy truncate">{title}</h1>
+      <h1 className="text-h2 text-black truncate">{title}</h1>
 
       {user?.user_metadata?.avatar_url ? (
         <div className="relative w-10 h-10 rounded-full border-2 border-surface-base overflow-hidden">

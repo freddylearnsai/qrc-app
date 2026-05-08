@@ -83,16 +83,16 @@ export default function SchedulePage() {
               className="p-2 rounded-md hover:bg-surface-base transition-colors duration-fast"
               aria-label="Previous month"
             >
-              <ChevronLeftIcon className="w-5 h-5 text-navy" />
+              <ChevronLeftIcon className="w-5 h-5 text-black" />
             </button>
-            <h2 className="text-h3 text-navy">{monthLabel}</h2>
+            <h2 className="text-h3 text-black">{monthLabel}</h2>
             <button
               id="cal-next"
               onClick={nextMonth}
               className="p-2 rounded-md hover:bg-surface-base transition-colors duration-fast"
               aria-label="Next month"
             >
-              <ChevronRightIcon className="w-5 h-5 text-navy" />
+              <ChevronRightIcon className="w-5 h-5 text-black" />
             </button>
           </div>
 
@@ -151,7 +151,7 @@ export default function SchedulePage() {
 
         {/* Legend */}
         <Card id="calendar-legend">
-          <h3 className="text-sm font-bold text-navy mb-3">Legend</h3>
+          <h3 className="text-sm font-bold text-black mb-3">Legend</h3>
           <div className="flex flex-wrap gap-lg">
             {LEGEND.map(({ type, label }) => (
               <div key={type} className="flex items-center gap-2">
@@ -159,7 +159,7 @@ export default function SchedulePage() {
                   className="w-3 h-3 rounded-full"
                   style={{ backgroundColor: SCHEDULE_COLORS[type] }}
                 />
-                <span className="text-sm text-navy">{label}</span>
+                <span className="text-sm text-black">{label}</span>
               </div>
             ))}
           </div>

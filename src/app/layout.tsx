@@ -11,19 +11,19 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "QRC Go! — Chemistry Board Exam Review",
+  title: "ChemWisePH — Chemical Technician Review",
   description:
-    "Your companion app for acing the Chemistry licensure board exam. Track progress, take quizzes, and study smarter.",
+    "Study Smart. Prepare with Direction. The official ChemWise companion app for Chemical Technician board exams.",
   manifest: "/manifest.json",
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
-    title: "QRC Go!",
+    title: "ChemWisePH",
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#FD4834",
+  themeColor: "#059669",
   width: "device-width",
   initialScale: 1,
   maximumScale: 1,

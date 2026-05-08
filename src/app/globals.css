@@ -16,20 +16,20 @@
   }
 
   body {
-    @apply bg-surface text-navy font-sans text-body;
+    @apply bg-surface text-black font-sans text-body;
     min-height: 100dvh;
   }
 
   h1 {
-    @apply text-h1 text-navy;
+    @apply text-h1 text-black;
   }
 
   h2 {
-    @apply text-h2 text-navy;
+    @apply text-h2 text-black;
   }
 
   h3 {
-    @apply text-h3 text-navy;
+    @apply text-h3 text-black;
   }
 
   /* Respect reduced motion preference */

@@ -21,7 +21,7 @@ function Chip({ label, active = false, onClick, id }: ChipProps) {
         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2",
         active
           ? "bg-brand text-white shadow-card"
-          : "bg-surface-base text-navy hover:bg-surface-high"
+          : "bg-surface-base text-black hover:bg-surface-high"
       )}
     >
       {label}

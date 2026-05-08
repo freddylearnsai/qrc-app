@@ -28,7 +28,7 @@ export default function QuizPage() {
       <div className="flex flex-col gap-lg px-md pb-md">
         {/* Number of Items */}
         <Card id="quiz-item-count">
-          <h2 className="text-h3 text-navy mb-md">Number of Items</h2>
+          <h2 className="text-h3 text-black mb-md">Number of Items</h2>
           <div className="flex flex-wrap gap-sm">
             {QUIZ_ITEM_COUNTS.map((count) => (
               <Chip
@@ -45,7 +45,7 @@ export default function QuizPage() {
         {/* Subject Selection */}
         <Card id="quiz-subjects">
           <div className="flex items-center justify-between mb-md">
-            <h2 className="text-h3 text-navy">Subjects</h2>
+            <h2 className="text-h3 text-black">Subjects</h2>
             <button
               id="quiz-select-all"
               type="button"
@@ -78,11 +78,11 @@ export default function QuizPage() {
         <Card id="quiz-summary" className="flex flex-col gap-md">
           <div className="flex justify-between text-sm">
             <span className="text-outline">Items</span>
-            <span className="font-bold text-navy">{itemCount}</span>
+            <span className="font-bold text-black">{itemCount}</span>
           </div>
           <div className="flex justify-between text-sm">
             <span className="text-outline">Subjects</span>
-            <span className="font-bold text-navy">
+            <span className="font-bold text-black">
               {selectedSubjects.length === 0
                 ? "None selected"
                 : `${selectedSubjects.length} selected`}

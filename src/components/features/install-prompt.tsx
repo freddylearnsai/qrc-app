@@ -17,7 +17,7 @@ export function InstallPrompt() {
 
   useEffect(() => {
     // Only show once if dismissed
-    const hasDismissed = localStorage.getItem("qrc_install_dismissed") === "true";
+    const hasDismissed = localStorage.getItem("chemwise_install_dismissed") === "true";
     if (hasDismissed) return;
 
     const handleBeforeInstallPrompt = (e: Event) => {
@@ -50,7 +50,7 @@ export function InstallPrompt() {
   };
 
   const handleDismiss = () => {
-    localStorage.setItem("qrc_install_dismissed", "true");
+    localStorage.setItem("chemwise_install_dismissed", "true");
     setShowPrompt(false);
   };
 
@@ -61,10 +61,10 @@ export function InstallPrompt() {
       <Card className="flex flex-col gap-3 p-4 shadow-card">
         <div className="flex items-start justify-between">
           <div className="flex flex-col">
-            <h3 className="text-sm font-bold text-navy">Add QRC Go! to your home screen</h3>
+            <h3 className="text-sm font-bold text-black">Add ChemWise to your home screen</h3>
             <p className="text-sm text-outline">For faster access and full offline support.</p>
           </div>
-          <button onClick={handleDismiss} className="p-1 -mr-1 -mt-1 text-outline hover:text-navy">
+          <button onClick={handleDismiss} className="p-1 -mr-1 -mt-1 text-outline hover:text-black">
             <XMarkIcon className="w-5 h-5" />
           </button>
         </div>

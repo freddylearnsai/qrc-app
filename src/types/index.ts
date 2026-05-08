@@ -82,7 +82,7 @@ export interface ScheduleEntry {
 /* ─── Dashboard ─── */
 
 export interface DashboardStats {
-  qScore: number; // 0-100
+  learnFastScore: number; // 0-100
   quizzesTaken: number;
   averageScore: number; // 0-100
   subjectProgress: SubjectProgress[];

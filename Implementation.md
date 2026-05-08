@@ -1,6 +1,6 @@
-# QRC Go! PWA — Implementation Blueprint
+# ChemWisePH — Chemical Technician Implementation Blueprint
 
-> Chemistry Board Exam companion app. Next.js 15 + Tailwind CSS + Supabase + TypeScript (strict).
+> Chemical Technician board exam companion app. Study Smart. Prepare with Direction. Next.js 15 + Tailwind CSS + Supabase + TypeScript (strict).
 
 ---
 
@@ -10,7 +10,7 @@
 
 - Scaffold with `npx -y create-next-app@latest ./ --typescript --tailwind --eslint --app --src-dir --use-npm`
 - Enable strict mode in `tsconfig.json`
-- Configure `tailwind.config.ts` with all QRC design tokens (see CLAUDE.md)
+- Configure `tailwind.config.ts` with all LearnFast design tokens (see CLAUDE.md)
 - Install dependencies:
 
 ```bash
@@ -31,7 +31,7 @@ Populate `tailwind.config.ts` with brand colors, typography, spacing, and border
 
 @layer base {
   body {
-    @apply bg-surface text-navy font-sans antialiased;
+    @apply bg-surface text-black font-sans antialiased;
   }
 }
 ```
@@ -95,7 +95,7 @@ Five tabs matching the primary navigation:
 
 ### 3.3 Header
 
-- Page title (left-aligned, `text-h2 text-navy`)
+- Page title (left-aligned, `text-h2 text-black`)
 - User avatar (right, circular, tappable → menu)
 
 ---
@@ -108,13 +108,13 @@ Five tabs matching the primary navigation:
 
 | Widget            | Data                        | Component              |
 | ----------------- | --------------------------- | ---------------------- |
-| QScore            | Composite readiness score   | `QScoreCard` — large circular progress, `text-brand` |
+| LearnFastScore            | Composite readiness score   | `LearnFastScoreCard` — large circular progress, `text-brand` |
 | Quizzes Taken     | Total count                 | `StatCard`             |
 | Average Score     | Percentage                  | `StatCard`             |
 | Subjects Progress | Per-subject bar chart       | `SubjectProgressList`  |
 
 - Cards use `bg-surface-white rounded-lg p-4` with soft shadow.
-- QScore is the hero element — large, centered, animated ring.
+- LearnFastScore is the hero element — large, centered, animated ring.
 
 ### 4.2 Learn (`/learn`)
 
@@ -135,7 +135,7 @@ Five tabs matching the primary navigation:
 
 1. **Configure** (`/quiz`) — Form with:
    - Number of items (slider or input: 10, 20, 30, 50, 100)
-   - Subject selection (multi-select chips — active: `bg-brand text-white`, inactive: `bg-surface-base text-navy`)
+   - Subject selection (multi-select chips — active: `bg-brand text-white`, inactive: `bg-surface-base text-black`)
    - "Start Quiz" primary button
 
 2. **Quiz Session** (`/quiz/[sessionId]`) — One question at a time:
@@ -150,7 +150,7 @@ Five tabs matching the primary navigation:
 
 - **Calendar View** — Month grid with dot indicators:
   - 🔴 `bg-brand` dot — Quiz taken
-  - 🔵 `bg-navy` dot — Learning activity
+  - 🔵 `bg-black` dot — Learning activity
   - 🟢 `bg-emerald-500` dot — Attendance / login streak
 - **Legend** below calendar explaining dot colors
 - Tapping a date shows activity summary for that day
@@ -178,14 +178,14 @@ Each item: icon (outline) + label + chevron right. Dividers between groups.
 
 ```json
 {
-  "name": "QRC Go!",
-  "short_name": "QRC Go!",
-  "description": "Chemistry Board Exam Review Companion",
+  "name": "LearnFast!",
+  "short_name": "LearnFast!",
+  "description": "NMAT Review Companion",
   "start_url": "/dashboard",
   "display": "standalone",
   "orientation": "portrait",
-  "theme_color": "#FD4834",
-  "background_color": "#f7fafd",
+  "theme_color": "#F59E0B",
+  "background_color": "#FAFAFA",
   "icons": [
     { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
@@ -207,12 +207,12 @@ Each item: icon (outline) + label + chevron right. Dividers between groups.
 
 - Queue database writes (quiz results, progress updates) in IndexedDB when offline.
 - Replay queued writes on `online` event via Background Sync API.
-- Show offline indicator banner: `bg-navy text-white` strip at top.
+- Show offline indicator banner: `bg-black text-white` strip at top.
 
 ### 5.4 Install Prompt
 
 - Capture `beforeinstallprompt` event in `InstallProvider`.
-- Show custom branded banner: "Add QRC Go! to your home screen" with `bg-brand` install button.
+- Show custom branded banner: "Add LearnFast! to your home screen" with `bg-brand` install button.
 - Dismiss stores preference in `localStorage`.
 
 ---
@@ -290,7 +290,7 @@ interface ScheduleEntry {
 | Suite                  | File                       | Covers                                    |
 | ---------------------- | -------------------------- | ----------------------------------------- |
 | Auth Flow              | `e2e/auth.spec.ts`         | Google login → redirect to dashboard      |
-| Dashboard              | `e2e/dashboard.spec.ts`    | QScore renders, stats display, navigation |
+| Dashboard              | `e2e/dashboard.spec.ts`    | LearnFastScore renders, stats display, navigation |
 | Learn                  | `e2e/learn.spec.ts`        | Subject list, module navigation, progress |
 | Quiz Creation          | `e2e/quiz.spec.ts`         | Configure quiz, take quiz, view results   |
 | Schedule               | `e2e/schedule.spec.ts`     | Calendar renders, dots, day detail        |
@@ -370,7 +370,7 @@ jobs:
 ## Open Decisions
 
 - [ ] **Content source**: How will Chemistry modules/questions be authored and stored? (Supabase, CMS, markdown files?)
-- [ ] **QScore algorithm**: How is the composite readiness score calculated?
+- [ ] **LearnFastScore algorithm**: How is the composite readiness score calculated?
 - [ ] **Question bank**: Pre-loaded or dynamically fetched? How large is the initial bank?
 - [ ] **Push notifications**: Deferred — can add push notifications later.
 - [ ] **Gamification details**: Streak rules (daily login? quiz completion?), badges, rewards.

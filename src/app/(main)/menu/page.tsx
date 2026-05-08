@@ -76,7 +76,7 @@ export default function MenuPage() {
             </div>
           )}
           <div className="flex-1 min-w-0">
-            <h2 className="text-body font-bold text-navy truncate">
+            <h2 className="text-body font-bold text-black truncate">
               {user?.user_metadata?.full_name ?? "User"}
             </h2>
             <p className="text-sm text-outline truncate">{user?.email}</p>
@@ -98,7 +98,7 @@ export default function MenuPage() {
                     "flex items-center gap-md px-4 py-3.5 min-h-[48px]",
                     "transition-colors duration-fast",
                     "hover:bg-surface-base active:bg-surface-high",
-                    item.destructive ? "text-error" : "text-navy"
+                    item.destructive ? "text-error" : "text-black"
                   )}
                 >
                   <Icon className={cn("w-5 h-5 shrink-0", item.destructive ? "text-error" : "text-outline")} />
@@ -113,7 +113,7 @@ export default function MenuPage() {
         ))}
 
         <p className="text-center text-caps text-outline mt-md">
-          QRC Go! v1.0.0
+          ChemWise v1.0.0
         </p>
       </div>
     </>

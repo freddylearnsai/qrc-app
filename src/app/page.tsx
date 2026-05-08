@@ -22,7 +22,7 @@ export default function HomePage() {
     <main className="flex items-center justify-center min-h-dvh bg-surface">
       <div className="flex flex-col items-center gap-4 animate-pulse">
         <div className="w-16 h-16 rounded-full bg-brand" />
-        <p className="text-sm text-outline">Loading QRC Go!...</p>
+        <p className="text-sm text-outline">Loading ChemWise...</p>
       </div>
     </main>
   );

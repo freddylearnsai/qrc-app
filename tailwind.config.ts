@@ -10,28 +10,28 @@ const config: Config = {
     extend: {
       colors: {
         brand: {
-          DEFAULT: "#FD4834",
-          dark: "#dd3120",
-          light: "#ffdad6",
-          ghost: "rgba(253, 72, 52, 0.12)",
+          DEFAULT: "#059669",
+          dark: "#047857",
+          light: "#D1FAE5",
+          ghost: "rgba(5, 150, 105, 0.12)",
         },
-        navy: {
-          DEFAULT: "#00041f",
-          subtle: "#7584bf",
+        black: {
+          DEFAULT: "#000000",
+          subtle: "#333333",
         },
         surface: {
-          DEFAULT: "#f7fafd",
+          DEFAULT: "#FAFAFA",
           white: "#ffffff",
-          base: "#ebeef1",
-          high: "#e5e8eb",
+          base: "#F0F0F0",
+          high: "#E5E5E5",
         },
         outline: {
-          DEFAULT: "#757680",
-          variant: "#c6c5d1",
+          DEFAULT: "#888888",
+          variant: "#D1D1D1",
         },
         error: {
-          DEFAULT: "#ba1a1a",
-          bg: "#fff8f7",
+          DEFAULT: "#E11D48",
+          bg: "#FFF1F2",
         },
       },
       fontFamily: {

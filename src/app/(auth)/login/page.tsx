@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/providers/auth-provider";
 import { Button } from "@/components/ui/button";
+import { Logo } from "@/components/ui/logo";
 import { ROUTES } from "@/constants";
 
 export default function LoginPage() {
@@ -17,34 +18,29 @@ export default function LoginPage() {
   }, [user, loading, router]);
 
   return (
-    <main className="flex flex-1 flex-col items-center justify-center px-md">
-      <div className="flex flex-col items-center gap-8 max-w-sm w-full">
+    <main className="flex flex-1 flex-col items-center justify-center px-md py-xl">
+      <div className="flex flex-col items-center gap-12 max-w-sm w-full">
         {/* Logo / Brand Mark */}
-        <div className="flex flex-col items-center gap-4">
-          <div className="w-20 h-20 rounded-2xl bg-brand flex items-center justify-center shadow-card">
-            <span className="text-white text-h1 font-extrabold">Q</span>
-          </div>
-          <div className="text-center">
-            <h1 className="text-h1 text-navy">
-              QRC <span className="text-brand">Go!</span>
-            </h1>
-            <p className="text-sm text-outline mt-2">
-              Your Chemistry board exam companion
-            </p>
-          </div>
+        <Logo size="xl" />
+
+        {/* Slogan */}
+        <div className="text-center">
+          <h2 className="text-h2 font-extrabold text-black mb-1">Study Smart.</h2>
+          <p className="text-outline uppercase text-caps tracking-widest">Prepare with Direction.</p>
         </div>
 
         {/* Features list */}
         <ul className="flex flex-col gap-3 w-full">
           {[
-            "Track your study progress with QScore",
-            "Take practice quizzes anytime",
+            "Master Chemical Technician Board Exam concepts",
+            "Structured Review for all major subjects",
+            "Track your Wise Score readiness",
+            "Diagnostic Exams & Smart Strategies",
             "Learn at your own pace — even offline",
-            "Stay consistent with streak tracking",
           ].map((feature) => (
             <li key={feature} className="flex items-start gap-3">
               <span className="w-2 h-2 rounded-full bg-brand mt-2 shrink-0" />
-              <span className="text-sm text-navy">{feature}</span>
+              <span className="text-sm text-black">{feature}</span>
             </li>
           ))}
         </ul>
@@ -70,7 +66,7 @@ export default function LoginPage() {
           <Button
             id="login-guest-btn"
             onClick={useAuth().guestSignIn}
-            className="w-full bg-surface-high text-navy hover:bg-surface-base"
+            className="w-full bg-surface-high text-black hover:bg-surface-base"
           >
             Explore Mockup (Guest)
           </Button>

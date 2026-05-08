@@ -1,4 +1,4 @@
-# CLAUDE.md — QRC Go! PWA
+# CLAUDE.md — LearnFast! PWA
 
 > **Read this file first.** It is the single source of truth for coding standards, architecture decisions, and project conventions.
 
@@ -6,7 +6,7 @@
 
 ## Project Overview
 
-**QRC Go!** is a Progressive Web App (PWA) for Chemistry board exam reviewees. It provides e-learning modules, practice quizzes, progress tracking (QScore), and a study calendar — all with full offline support.
+**LearnFast!** is a Progressive Web App (PWA) for NMAT reviewees. It provides e-learning modules, practice quizzes, progress tracking (LearnFastScore), and a study calendar — all with full offline support.
 
 - **Live URL**: Deployed on Vercel
 - **Repository**: GitHub (CI/CD via GitHub Actions)
@@ -34,7 +34,7 @@
 ## Directory Structure
 
 ```
-qrc-app/
+learnfast-app/
 ├── public/
 │   ├── icons/              # PWA icons (192x192, 512x512, maskable)
 │   ├── manifest.json       # Web App Manifest
@@ -54,7 +54,7 @@ qrc-app/
 │   ├── components/
 │   │   ├── ui/             # Generic reusable components (Button, Card, Badge, etc.)
 │   │   ├── layout/         # Shell, BottomNav, Header
-│   │   └── features/       # Feature-specific composites (QScoreCard, SubjectList, etc.)
+│   │   └── features/       # Feature-specific composites (LearnFastScoreCard, SubjectList, etc.)
 │   ├── hooks/              # Custom React hooks
 │   ├── lib/
 │   │   ├── supabase/       # Supabase client, server, and middleware helpers
@@ -83,7 +83,7 @@ qrc-app/
 | Item              | Convention                  | Example                          |
 | ----------------- | --------------------------- | -------------------------------- |
 | Files/folders     | `kebab-case`                | `q-score-card.tsx`               |
-| Components        | `PascalCase`                | `QScoreCard`                     |
+| Components        | `PascalCase`                | `LearnFastScoreCard`                     |
 | Hooks             | `camelCase` with `use`      | `useAuth`, `useOfflineSync`      |
 | Types/Interfaces  | `PascalCase`                | `QuizSession`, `UserProfile`     |
 | Constants         | `UPPER_SNAKE_CASE`          | `MAX_QUIZ_ITEMS`, `ROUTES`       |
@@ -92,37 +92,37 @@ qrc-app/
 
 ---
 
-## Design System — QRC Go! Tokens
+## Design System — ChemWise Tokens
 
-> **Brand language**: Dominated by `#FD4834` (Vibrant Red-Orange). Light mode only.
+> **Brand language**: Dominated by `#059669` (Emerald Green). Light mode only.
 
 ### Colors (Tailwind `theme.extend.colors`)
 
 ```ts
 colors: {
-  brand: {
-    DEFAULT: '#FD4834',   // Primary — buttons, active states, CTAs
-    dark:    '#dd3120',   // Pressed / hover state
-    light:   '#ffdad6',   // Subtle backgrounds, highlights
-    ghost:   'rgba(253, 72, 52, 0.12)', // Ghost button bg, selected card bg
-  },
-  navy: {
-    DEFAULT: '#00041f',   // Primary text, headings
-    subtle:  '#7584bf',   // Secondary text, muted labels
+    brand: {
+      DEFAULT: '#059669',   // Primary — buttons, active states, CTAs
+      dark:    '#047857',   // Pressed / hover state
+      light:   '#D1FAE5',   // Subtle backgrounds, highlights
+      ghost:   'rgba(5, 150, 105, 0.12)', // Ghost button bg, selected card bg
+    },
+  black: {
+    DEFAULT: '#000000',   // Primary text, headings
+    subtle:  '#333333',   // Secondary text, muted labels
   },
   surface: {
-    DEFAULT: '#f7fafd',   // Page background
+    DEFAULT: '#FAFAFA',   // Page background
     white:   '#ffffff',   // Card background
-    base:    '#ebeef1',   // Pressed card state, dividers
-    high:    '#e5e8eb',   // Progress bar track, disabled states
+    base:    '#F0F0F0',   // Pressed card state, dividers
+    high:    '#E5E5E5',   // Progress bar track, disabled states
   },
   outline: {
-    DEFAULT: '#757680',   // Inactive icons, borders
-    variant: '#c6c5d1',   // Default input border
+    DEFAULT: '#888888',   // Inactive icons, borders
+    variant: '#D1D1D1',   // Default input border
   },
   error: {
-    DEFAULT: '#ba1a1a',   // Error text, destructive actions
-    bg:      '#fff8f7',   // Error background
+    DEFAULT: '#E11D48',   // Error text, destructive actions
+    bg:      '#FFF1F2',   // Error background
   },
 }
 ```
@@ -131,7 +131,7 @@ colors: {
 
 - **Font family**: `Manrope` — loaded via `next/font/google` with weights `500`, `700`, `800`.
 - **Never** synthesize weights (no `font-weight: 900` etc.).
-- **Headings**: Use `text-brand` or `text-navy` depending on emphasis.
+- **Headings**: Use `text-brand` or `text-black` depending on emphasis.
 
 ```ts
 fontFamily: {
@@ -166,7 +166,7 @@ spacing: { xs: '4px', sm: '8px', md: '16px', lg: '24px', xl: '32px' },
 | **Input (default)**    | `border-[1.5px] border-outline-variant rounded-md` · Focus: `border-2 border-brand`           |
 | **Badge (primary)**    | `bg-brand text-white rounded-full px-2 py-0.5 text-caps`                                      |
 | **Badge (subtle)**     | `bg-brand-ghost text-brand-dark rounded-full px-2 py-0.5 text-caps`                           |
-| **Chip (active)**      | `bg-brand text-white rounded-full` · Inactive: `bg-surface-base text-navy`                    |
+| **Chip (active)**      | `bg-brand text-white rounded-full` · Inactive: `bg-surface-base text-black`                    |
 | **Progress Bar**       | Track: `bg-surface-high` · Fill: `bg-brand` · Animate width with `transition-all duration-200` |
 | **Toggle**             | On track: `bg-brand` · Off track: `bg-surface-high`                                           |
 | **Bottom Nav (active)**| Icon + text `text-brand` with `border-t-2 border-brand`                                       |
@@ -175,8 +175,8 @@ spacing: { xs: '4px', sm: '8px', md: '16px', lg: '24px', xl: '32px' },
 ### Icons
 
 - **Package**: `@heroicons/react/24/outline` — **outline variant only**.
-- **Active/CTA icons**: `text-brand` (`#FD4834`)
-- **Inactive icons**: `text-outline` (`#757680`) or `text-navy` (`#00041f`)
+- **Active/CTA icons**: `text-brand` (`#F59E0B`)
+- **Inactive icons**: `text-outline` (`#888888`) or `text-black` (`#000000`)
 - **Sizes**: 16px, 20px, 24px. Never mix solid/mini variants.
 
 ### Motion
@@ -250,7 +250,7 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=
 
 ## PWA Requirements
 
-- **Manifest**: `public/manifest.json` with name, icons (192, 512, maskable), `display: standalone`, `theme_color: #FD4834`, `background_color: #f7fafd`.
+- **Manifest**: `public/manifest.json` with name, icons (192, 512, maskable), `display: standalone`, `theme_color: #F59E0B`, `background_color: #FAFAFA`.
 - **Service Worker**: Managed by `next-pwa` with Workbox. Cache strategies:
   - **App shell**: Cache-first (HTML, CSS, JS bundles)
   - **API data**: Stale-while-revalidate with IndexedDB fallback

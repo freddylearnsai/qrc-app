@@ -30,12 +30,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     // Check for mock guest session first
-    const isGuest = typeof window !== "undefined" && localStorage.getItem("qrc_guest_mode") === "true";
+    const isGuest = typeof window !== "undefined" && localStorage.getItem("chemwise_guest_mode") === "true";
     
     if (isGuest) {
       setUser({
         id: "mock-guest-123",
-        email: "guest@qrcgo.com",
+        email: "guest@learnfast.com",
         user_metadata: {
           full_name: "Guest Explorer",
           avatar_url: null,
@@ -76,11 +76,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const guestSignIn = useCallback(() => {
     if (typeof window !== "undefined") {
-      localStorage.setItem("qrc_guest_mode", "true");
+      localStorage.setItem("chemwise_guest_mode", "true");
     }
     setUser({
       id: "mock-guest-123",
-      email: "guest@qrcgo.com",
+      email: "guest@learnfast.com",
       user_metadata: {
         full_name: "Guest Explorer",
         avatar_url: null,
@@ -92,7 +92,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const logOut = useCallback(async () => {
     if (typeof window !== "undefined") {
-      localStorage.removeItem("qrc_guest_mode");
+      localStorage.removeItem("chemwise_guest_mode");
     }
     setUser(null);
     await supabase.auth.signOut();
